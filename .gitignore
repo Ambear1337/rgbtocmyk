@@ -11,8 +11,8 @@ dist/
 build/
 *.spec
 
-# ICC profiles (downloaded, not source)
-# icc_profiles/ — uncomment if you want to exclude them
+# AGENTS.md (internal AI instructions, not for repo)
+AGENTS.md
 
 # Release archives
 *.zip
