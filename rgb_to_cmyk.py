@@ -222,7 +222,14 @@ h1 { font-size:24px; margin-bottom:8px; color:#1a1a2e }
 .error.show { display:block }
 .info-row { display:flex; justify-content:center; gap:24px; margin-top:10px; font-size:13px; color:#999 }
 .info-row span { display:flex; align-items:center; gap:4px }
-.badge { display:inline-block; background:#e8ecf8; color:#4a6cf7; padding:2px 10px; border-radius:20px; font-size:12px; margin-bottom:16px }
+.lang-bar { display:flex; justify-content:flex-end; gap:4px; margin-bottom:16px }
+.lang-btn {
+  padding:4px 12px; border:1px solid #d0d5e0; border-radius:6px;
+  background:transparent; color:#888; cursor:pointer; font-size:12px; font-weight:600;
+  transition:all .15s;
+}
+.lang-btn:hover { border-color:#4a6cf7; color:#4a6cf7 }
+.lang-btn.active { background:#4a6cf7; border-color:#4a6cf7; color:#fff }
 
 /* Before/after slider */
 .compare-wrap { display:none; margin-top:20px; position:relative }
@@ -328,14 +335,17 @@ h1 { font-size:24px; margin-bottom:8px; color:#1a1a2e }
 </head>
 <body>
 <div class="card">
-  <div class="badge">ICC-профили: sRGB v4 + ISO Coated v2 300%</div>
-  <h1>RGB → CMYK Конвертер</h1>
-  <p class="subtitle">Сохраняет качество, цветопередачу и размер изображения</p>
+  <div class="lang-bar">
+    <button class="lang-btn active" data-lang="ru">RU</button>
+    <button class="lang-btn" data-lang="en">EN</button>
+  </div>
+  <h1>RGB → CMYK Converter</h1>
+  <p class="subtitle" data-i18n="subtitle">Сохраняет качество, цветопередачу и размер изображения</p>
 
   <div class="drop-zone" id="dropZone">
     <div class="drop-zone-icon" id="dropIcon">🖼</div>
-    <div class="drop-zone-text" id="dropText">Перетащите изображение или <span>выберите файл</span></div>
-    <div class="drop-zone-hint">Поддерживаются: PNG, JPG, BMP, TIFF</div>
+    <div class="drop-zone-text" id="dropText" data-i18n="dropText">Перетащите изображение или <span data-i18n="chooseFile">выберите файл</span></div>
+    <div class="drop-zone-hint" data-i18n="dropHint">Поддерживаются: PNG, JPG, BMP, TIFF</div>
     <input type="file" id="fileInput" accept="image/png,image/jpeg,image/bmp,image/tiff">
     <div class="preview-wrap" id="previewWrap">
       <img id="preview" alt="preview">
@@ -343,18 +353,18 @@ h1 { font-size:24px; margin-bottom:8px; color:#1a1a2e }
     </div>
   </div>
 
-  <button class="btn-convert" id="btnConvert">🔄 Конвертировать в CMYK</button>
+  <button class="btn-convert" id="btnConvert" data-i18n="btnConvert">🔄 Конвертировать в CMYK</button>
 
   <div class="progress" id="progress">
     <div class="progress-bar"><div class="progress-bar-fill" id="progressFill"></div></div>
-    <div class="progress-text" id="progressText">Конвертация...</div>
+    <div class="progress-text" id="progressText" data-i18n="progressConverting">Конвертация...</div>
   </div>
 
   <div class="result" id="result">
     <div class="compare-wrap" id="compareWrap">
       <div class="compare-header">
-        <div class="compare-label">Сравнение: RGB (оригинал) vs CMYK (после конвертации)</div>
-        <button class="btn-expand" id="btnExpand" title="Развернуть">⛶</button>
+        <div class="compare-label" data-i18n="compareLabel">Сравнение: RGB (оригинал) vs CMYK (после конвертации)</div>
+        <button class="btn-expand" id="btnExpand" data-i18n-title="expand">⛶</button>
       </div>
       <div class="compare-container" id="compareContainer">
         <img id="compareAfter" alt="CMYK preview">
@@ -369,15 +379,15 @@ h1 { font-size:24px; margin-bottom:8px; color:#1a1a2e }
       </div>
       <div class="info-row" style="margin-top:12px">
         <span id="resultSize">📐 —</span>
-        <span id="resultFormat">💾 TIFF (без сжатия)</span>
+        <span id="resultFormat" data-i18n="tiffUncompressed">💾 TIFF (без сжатия)</span>
         <span id="resultProfile">🎯 ISO Coated v2 300%</span>
       </div>
     </div>
 
     <div class="download-section" id="downloadSection">
       <div class="icon">✅</div>
-      <div class="text">Готово! CMYK-файл сохранён без потери качества</div>
-      <a class="btn-download" id="downloadLink" download="converted_cmyk.tiff">📥 Скачать CMYK (TIFF)</a>
+      <div class="text" data-i18n="downloadText">Готово! CMYK-файл сохранён без потери качества</div>
+      <a class="btn-download" id="downloadLink" download="converted_cmyk.tiff" data-i18n="downloadBtn">📥 Скачать CMYK (TIFF)</a>
     </div>
   </div>
 
@@ -385,6 +395,77 @@ h1 { font-size:24px; margin-bottom:8px; color:#1a1a2e }
 </div>
 
 <script>
+// I18n
+var LANG={
+  ru:{
+    subtitle:"Сохраняет качество, цветопередачу и размер изображения",
+    dropText:"Перетащите изображение или",
+    chooseFile:"выберите файл",
+    dropHint:"Поддерживаются: PNG, JPG, BMP, TIFF",
+    btnConvert:"🔄 Конвертировать в CMYK",
+    progressConverting:"Конвертация...",
+    progressDone:"Готово!",
+    compareLabel:"Сравнение: RGB (оригинал) vs CMYK (после конвертации)",
+    downloadText:"Готово! CMYK-файл сохранён без потери качества",
+    downloadBtn:"📥 Скачать CMYK (TIFF)",
+    tiffUncompressed:"💾 TIFF (без сжатия)",
+    errorFormat:"Неверный формат. Используйте PNG, JPG, BMP или TIFF.",
+    errorConn:"Ошибка соединения: ",
+    expand:"Развернуть",
+    collapse:"Свернуть",
+    size:"📐 ",
+    px:" px"
+  },
+  en:{
+    subtitle:"Preserves quality, color accuracy and image size",
+    dropText:"Drop an image or",
+    chooseFile:"choose file",
+    dropHint:"Supported: PNG, JPG, BMP, TIFF",
+    btnConvert:"🔄 Convert to CMYK",
+    progressConverting:"Converting...",
+    progressDone:"Done!",
+    compareLabel:"Comparison: RGB (original) vs CMYK (converted)",
+    downloadText:"Done! CMYK file saved with lossless quality",
+    downloadBtn:"📥 Download CMYK (TIFF)",
+    tiffUncompressed:"💾 TIFF (uncompressed)",
+    errorFormat:"Invalid format. Use PNG, JPG, BMP or TIFF.",
+    errorConn:"Connection error: ",
+    expand:"Expand",
+    collapse:"Collapse",
+    size:"📐 ",
+    px:" px"
+  }
+};
+var currentLang='ru';
+
+function applyLang(lang){
+  currentLang=lang;
+  var t=LANG[lang];
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var key=el.getAttribute('data-i18n');
+    if(t[key])el.textContent=t[key];
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach(function(el){
+    var key=el.getAttribute('data-i18n-title');
+    if(t[key])el.title=t[key];
+  });
+  document.querySelectorAll('.lang-btn').forEach(function(btn){
+    btn.classList.toggle('active',btn.getAttribute('data-lang')===lang);
+  });
+  document.documentElement.lang=lang;
+  var sz=resultSize.getAttribute('data-size');
+  if(sz)resultSize.textContent=t.size+sz+t.px;
+  var fmt=resultFormat;
+  if(fmt)fmt.textContent=t.tiffUncompressed;
+  localStorage.setItem('rgb2cmyk_lang',lang);
+}
+
+document.querySelectorAll('.lang-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){applyLang(this.getAttribute('data-lang'));});
+});
+var savedLang=localStorage.getItem('rgb2cmyk_lang');
+if(savedLang)applyLang(savedLang);
+
 const dropZone=document.getElementById('dropZone');
 const fileInput=document.getElementById('fileInput');
 const previewWrap=document.getElementById('previewWrap');
@@ -423,7 +504,7 @@ fileInput.addEventListener('change',()=>{if(fileInput.files[0])handleFile(fileIn
 
 function handleFile(f){
   if(!f.type.match(/image\/(png|jpeg|bmp|tiff?)/i)&&!f.name.match(/\.(png|jpe?g|bmp|tiff?)$/i)){
-    showError('Неверный формат. Используйте PNG, JPG, BMP или TIFF.');return;
+    showError(LANG[currentLang].errorFormat);return;
   }
   currentFile=f;error.classList.remove('show');result.classList.remove('show');
   const reader=new FileReader();
@@ -441,24 +522,24 @@ btnConvert.addEventListener('click',async()=>{
   if(!currentFile)return;
   btnConvert.classList.add('loading');btnConvert.classList.remove('show');
   result.classList.remove('show');error.classList.remove('show');
-  progress.classList.add('show');progressFill.style.width='30%';progressText.textContent='Конвертация...';
+  progress.classList.add('show');progressFill.style.width='30%';progressText.textContent=LANG[currentLang].progressConverting;
   const form=new FormData();form.append('image',currentFile);
   try{
     const resp=await fetch('/convert',{method:'POST',body:form});
-    const data=await resp.json();progressFill.style.width='100%';progressText.textContent='Готово!';
+    const data=await resp.json();progressFill.style.width='100%';progressText.textContent=LANG[currentLang].progressDone;
     if(data.error){showError(data.error);return;}
     setTimeout(()=>{
       progress.classList.remove('show');progressFill.style.width='0%';
       compareAfter.src=data.preview+'&t='+Date.now();
       compareBeforeImg.src=originalDataUrl;
-      resultSize.textContent='📐 '+data.size[0]+' × '+data.size[1]+' px';
+      var t=LANG[currentLang];resultSize.setAttribute('data-size',data.size[0]+' × '+data.size[1]);resultSize.textContent=t.size+data.size[0]+' × '+data.size[1]+t.px;resultFormat.textContent=t.tiffUncompressed;
       downloadLink.href=data.url;
       result.classList.add('show');compareWrap.classList.add('show');downloadSection.classList.add('show');
       btnConvert.classList.remove('loading');
       sliderInited=false;
       initSlider();
     },500);
-  }catch(e){showError('Ошибка соединения: '+e.message);btnConvert.classList.remove('loading');progress.classList.remove('show')}
+  }catch(e){showError(LANG[currentLang].errorConn+e.message);btnConvert.classList.remove('loading');progress.classList.remove('show')}
 });
 
 function initSlider(){
@@ -529,14 +610,14 @@ btnExpand.addEventListener('click',function toggle(){
     document.body.appendChild(backdrop);
     compareWrap.classList.add('compare-expanded');
     btnExpand.textContent='✕';
-    btnExpand.title='Свернуть';
+    btnExpand.title=LANG[currentLang].collapse;
     document.body.style.overflow='hidden';
     backdrop.addEventListener('click',toggle);
   }else{
     compareWrap.classList.remove('compare-expanded');
     if(backdrop){backdrop.remove();backdrop=null}
     btnExpand.textContent='⛶';
-    btnExpand.title='Развернуть';
+    btnExpand.title=LANG[currentLang].expand;
     document.body.style.overflow='';
   }
   var w=compareContainer.clientWidth;
