@@ -191,7 +191,7 @@ h1 { font-size:24px; margin-bottom:8px; color:#1a1a2e }
 .drop-zone.has-image { border-color:#22c55e; background:#f0fdf4; padding:20px }
 .drop-zone-icon { font-size:40px; margin-bottom:12px; color:#999 }
 .drop-zone-text { color:#555; font-size:15px }
-.drop-zone-text span { color:#4a6cf7; font-weight:600; cursor:pointer }
+.drop-text-action { color:#4a6cf7; font-weight:600; cursor:pointer }
 .drop-zone-hint { color:#999; font-size:12px; margin-top:8px }
 .drop-zone input[type=file] { display:none }
 .preview-wrap { display:none; margin-top:16px }
@@ -344,7 +344,10 @@ h1 { font-size:24px; margin-bottom:8px; color:#1a1a2e }
 
   <div class="drop-zone" id="dropZone">
     <div class="drop-zone-icon" id="dropIcon">🖼</div>
-    <div class="drop-zone-text" id="dropText" data-i18n="dropText">Перетащите изображение или <span data-i18n="chooseFile">выберите файл</span></div>
+    <div class="drop-zone-text" id="dropText">
+      <span data-i18n="dropText">Перетащите изображение или </span>
+      <span class="drop-text-action" data-i18n="chooseFile">выберите файл</span>
+    </div>
     <div class="drop-zone-hint" data-i18n="dropHint">Поддерживаются: PNG, JPG, BMP, TIFF</div>
     <input type="file" id="fileInput" accept="image/png,image/jpeg,image/bmp,image/tiff">
     <div class="preview-wrap" id="previewWrap">
@@ -399,7 +402,7 @@ h1 { font-size:24px; margin-bottom:8px; color:#1a1a2e }
 var LANG={
   ru:{
     subtitle:"Сохраняет качество, цветопередачу и размер изображения",
-    dropText:"Перетащите изображение или",
+    dropText:"Перетащите изображение или ",
     chooseFile:"выберите файл",
     dropHint:"Поддерживаются: PNG, JPG, BMP, TIFF",
     btnConvert:"🔄 Конвертировать в CMYK",
@@ -418,7 +421,7 @@ var LANG={
   },
   en:{
     subtitle:"Preserves quality, color accuracy and image size",
-    dropText:"Drop an image or",
+    dropText:"Drop an image or ",
     chooseFile:"choose file",
     dropHint:"Supported: PNG, JPG, BMP, TIFF",
     btnConvert:"🔄 Convert to CMYK",
@@ -499,7 +502,7 @@ let expanded=false;
 ['dragenter','dragover'].forEach(e=>{dropZone.addEventListener(e,ev=>{ev.preventDefault();dropZone.classList.add('dragover')})});
 ['dragleave','drop'].forEach(e=>{dropZone.addEventListener(e,ev=>{ev.preventDefault();dropZone.classList.remove('dragover')})});
 dropZone.addEventListener('drop',ev=>{const f=ev.dataTransfer.files[0];if(f)handleFile(f)});
-dropZone.querySelector('span').addEventListener('click',()=>fileInput.click());
+dropZone.addEventListener('click',()=>fileInput.click());
 fileInput.addEventListener('change',()=>{if(fileInput.files[0])handleFile(fileInput.files[0])});
 
 function handleFile(f){
