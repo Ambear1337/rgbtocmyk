@@ -1,37 +1,37 @@
-﻿# RGB → CMYK Converter
+# RGB → CMYK Converter
 
-Точный конвертер изображений из RGB в CMYK с сохранением качества, цветопередачи и размера.
+Accurate image converter from RGB to CMYK with lossless quality, color fidelity, and size preservation.
 
-Использует ICC-профили **sRGB** → **ISO Coated v2 300% (FOGRA39)** — такие же профили применяются в профессиональной типографской печати.
+Uses ICC profiles **sRGB** → **ISO Coated v2 300% (FOGRA39)** — the same profiles used in professional print production.
 
-## Возможности
+## Features
 
-- 🎯 **Точная цветопередача** — Relative Colorimetric + Black Point Compensation (Delta E ≈ 1.0)
-- 📐 **Без потери размера** — выходное изображение имеет те же пиксельные размеры, что и входное
-- 💾 **Без потери качества** — сохранение в TIFF без сжатия
-- 🖼 **Drag & drop интерфейс** — перетащите изображение или выберите через диалог
-- 🔄 **Слайдер сравнения** — наглядно сравните оригинал и результат до/после
-- 🖥 **Полноэкранный режим** — разверните сравнение на весь экран для детального рассмотрения
+- 🎯 **Accurate color reproduction** — Relative Colorimetric + Black Point Compensation (Delta E ≈ 1.0)
+- 📐 **Lossless size** — output image has the exact same pixel dimensions as the input
+- 💾 **Lossless quality** — saved as uncompressed TIFF
+- 🖼 **Drag & drop interface** — drop an image or click to browse
+- 🔄 **Before/after slider** — visually compare original and result
+- 🖥 **Fullscreen mode** — expand the comparison to fill the window
 
-## Как использовать
+## How to use
 
-### Вариант 1: Готовый .exe (рекомендуется)
+### Option 1: Download .exe (recommended)
 
-Скачайте `RGBtoCMYK.exe` из [релизов](https://github.com/Ambear1337/rgbtocmyk/releases) и запустите.
+Download `RGBtoCMYK.exe` from the [releases page](https://github.com/Ambear1337/rgbtocmyk/releases) and run it.
 
-1. Откроется консоль и браузер с веб-интерфейсом
-2. Перетащите изображение (PNG, JPG, BMP, TIFF) или нажмите «выберите файл»
-3. Нажмите **«Конвертировать в CMYK»**
-4. Сравните результат со слайдером, нажмите **«Скачать CMYK (TIFF)»**
+1. A console and browser window will open with the web interface
+2. Drop an image (PNG, JPG, BMP, TIFF) or click "choose file"
+3. Click **"Convert to CMYK"**
+4. Compare with the slider, click **"Download CMYK (TIFF)"**
 
-### Вариант 2: Запуск из исходников
+### Option 2: Run from source
 
 ```bash
 pip install Pillow PyInstaller
 python rgb_to_cmyk.py
 ```
 
-### Вариант 3: Сборка .exe самостоятельно
+### Option 3: Build .exe yourself
 
 ```bash
 pip install Pillow PyInstaller
@@ -41,35 +41,36 @@ python -m PyInstaller --onefile --name "RGBtoCMYK" ^
   rgb_to_cmyk.py
 ```
 
-Готовый .exe появится в папке `dist/`.
+The .exe will be in the `dist/` folder.
 
-## Технологии
+## Tech stack
 
-| Компонент | Что используется |
-|-----------|-----------------|
-| Язык | Python 3.10+ |
-| GUI | Веб-интерфейс (встроенный http.server) + браузер |
-| Конвертация | Pillow + LittleCMS (ImageCms.profileToProfile) |
-| Сборка | PyInstaller --onefile |
-| ICC-профили | sRGB built-in → ISO Coated v2 300% (ECI) |
+| Component | What's used |
+|-----------|-------------|
+| Language | Python 3.10+ |
+| GUI | Web interface (built-in http.server) + browser |
+| Conversion | Pillow + LittleCMS (ImageCms.profileToProfile) |
+| Build | PyInstaller --onefile |
+| ICC profiles | sRGB built-in → ISO Coated v2 300% (ECI) |
 
-## Структура проекта
+## Project structure
 
 ```
 rgb_to_cmyk/
-├── rgb_to_cmyk.py          # Основной скрипт
-├── icc_profiles/           # ICC-профили
+├── rgb_to_cmyk.py          # Main script
+├── icc_profiles/           # ICC profiles
 │   ├── sRGB_v4_ICC_preference.icc
 │   └── ISOcoated_v2_300_eci.icc
 ├── README.md
+├── README.ru.md
 └── LICENSE
 ```
 
-## Поддерживаемые форматы
+## Supported formats
 
-- **Вход:** PNG, JPEG, BMP, TIFF (любые RGB-изображения)
-- **Выход:** TIFF (CMYK, без сжатия)
+- **Input:** PNG, JPEG, BMP, TIFF (any RGB image)
+- **Output:** TIFF (CMYK, uncompressed)
 
-## Лицензия
+## License
 
 MIT

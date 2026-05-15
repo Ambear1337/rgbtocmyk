@@ -162,7 +162,7 @@ def start_server():
 # ─── Web UI ────────────────────────────────────────────────────────────
 
 INDEX_HTML = r"""<!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -336,19 +336,19 @@ h1 { font-size:24px; margin-bottom:8px; color:#1a1a2e }
 <body>
 <div class="card">
   <div class="lang-bar">
-    <button class="lang-btn active" data-lang="ru">RU</button>
-    <button class="lang-btn" data-lang="en">EN</button>
+    <button class="lang-btn" data-lang="ru">RU</button>
+    <button class="lang-btn active" data-lang="en">EN</button>
   </div>
   <h1>RGB → CMYK Converter</h1>
-  <p class="subtitle" data-i18n="subtitle">Сохраняет качество, цветопередачу и размер изображения</p>
+  <p class="subtitle" data-i18n="subtitle">Preserves quality, color accuracy and image size</p>
 
   <div class="drop-zone" id="dropZone">
     <div class="drop-zone-icon" id="dropIcon">🖼</div>
     <div class="drop-zone-text" id="dropText">
-      <span data-i18n="dropText">Перетащите изображение или </span>
-      <span class="drop-text-action" data-i18n="chooseFile">выберите файл</span>
+      <span data-i18n="dropText">Drop an image or </span>
+      <span class="drop-text-action" data-i18n="chooseFile">choose file</span>
     </div>
-    <div class="drop-zone-hint" data-i18n="dropHint">Поддерживаются: PNG, JPG, BMP, TIFF</div>
+    <div class="drop-zone-hint" data-i18n="dropHint">Supported: PNG, JPG, BMP, TIFF</div>
     <input type="file" id="fileInput" accept="image/png,image/jpeg,image/bmp,image/tiff">
     <div class="preview-wrap" id="previewWrap">
       <img id="preview" alt="preview">
@@ -356,17 +356,17 @@ h1 { font-size:24px; margin-bottom:8px; color:#1a1a2e }
     </div>
   </div>
 
-  <button class="btn-convert" id="btnConvert" data-i18n="btnConvert">🔄 Конвертировать в CMYK</button>
+  <button class="btn-convert" id="btnConvert" data-i18n="btnConvert">🔄 Convert to CMYK</button>
 
   <div class="progress" id="progress">
     <div class="progress-bar"><div class="progress-bar-fill" id="progressFill"></div></div>
-    <div class="progress-text" id="progressText" data-i18n="progressConverting">Конвертация...</div>
+    <div class="progress-text" id="progressText" data-i18n="progressConverting">Converting...</div>
   </div>
 
   <div class="result" id="result">
     <div class="compare-wrap" id="compareWrap">
       <div class="compare-header">
-        <div class="compare-label" data-i18n="compareLabel">Сравнение: RGB (оригинал) vs CMYK (после конвертации)</div>
+        <div class="compare-label" data-i18n="compareLabel">Comparison: RGB (original) vs CMYK (converted)</div>
         <button class="btn-expand" id="btnExpand" data-i18n-title="expand">⛶</button>
       </div>
       <div class="compare-container" id="compareContainer">
@@ -382,15 +382,15 @@ h1 { font-size:24px; margin-bottom:8px; color:#1a1a2e }
       </div>
       <div class="info-row" style="margin-top:12px">
         <span id="resultSize">📐 —</span>
-        <span id="resultFormat" data-i18n="tiffUncompressed">💾 TIFF (без сжатия)</span>
+        <span id="resultFormat" data-i18n="tiffUncompressed">💾 TIFF (uncompressed)</span>
         <span id="resultProfile">🎯 ISO Coated v2 300%</span>
       </div>
     </div>
 
     <div class="download-section" id="downloadSection">
       <div class="icon">✅</div>
-      <div class="text" data-i18n="downloadText">Готово! CMYK-файл сохранён без потери качества</div>
-      <a class="btn-download" id="downloadLink" download="converted_cmyk.tiff" data-i18n="downloadBtn">📥 Скачать CMYK (TIFF)</a>
+      <div class="text" data-i18n="downloadText">Done! CMYK file saved with lossless quality</div>
+      <a class="btn-download" id="downloadLink" download="converted_cmyk.tiff" data-i18n="downloadBtn">📥 Download CMYK (TIFF)</a>
     </div>
   </div>
 
@@ -439,7 +439,7 @@ var LANG={
     px:" px"
   }
 };
-var currentLang='ru';
+var currentLang='en';
 
 function applyLang(lang){
   currentLang=lang;
