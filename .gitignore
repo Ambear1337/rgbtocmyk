@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+*.egg
+.eggs/
+
+# Build
+dist/
+build/
+*.spec
+
+# ICC profiles (downloaded, not source)
+# icc_profiles/ — uncomment if you want to exclude them
+
+# Release archives
+*.zip
+
+# Tests / temp
+test_*.py
+test_*.png
+test_*.jpg
+test_*.tiff
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
